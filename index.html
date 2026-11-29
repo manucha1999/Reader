@@ -430,6 +430,7 @@ var SUBJ_ICON = {
   abc:'<svg viewBox="0 0 48 48"><text x="24" y="32" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="currentColor">ABC</text></svg>',
   thai:'<svg viewBox="0 0 48 48"><text x="24" y="33" text-anchor="middle" font-family="IBM Plex Sans Thai,sans-serif" font-size="24" font-weight="700" fill="currentColor">กข</text></svg>',
   timer:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="27" r="15"/><path d="M24 18v9l6 4M19 5h10M24 5v7M36 13l3-3"/></svg>',
+  book:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 10c6-2 11-1 16 3 5-4 10-5 16-3v27c-6-2-11-1-16 3-5-4-10-5-16-3z"/><path d="M24 13v27"/></svg>',
   lotus:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 38c-4-4-6-9-6-14s2-9 6-13c4 4 6 8 6 13s-2 10-6 14z"/><path d="M24 38c-6 0-12-3-15-9 3-2 7-3 10-2M24 38c6 0 12-3 15-9-3-2-7-3-10-2"/><path d="M12 42h24"/></svg>'
 };
 function bestOfSubject(s){
@@ -448,8 +449,10 @@ VIEWS.home = function(){
   h += '<h2 class="sec">เลือกวิชา</h2><div class="subjects">';
   C.books.forEach(function(s,k){
     var n = readCount(s), tot = s.chapters.length, bs = bestOfSubject(s);
+    if (s.prexam){ var rn=readCount(s), tt=s.chapters.length;
+      h += '<button class="subj wide" data-a="sums" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'"><span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span><b>'+esc(s.title)+'</b><span class="st">'+esc(s.sub||'')+' · อ่านแล้ว '+th(rn+'/'+tt)+'</span></button>'; return; }
     if (s.mock){ var dn=(s.quizzes||[]).filter(function(q){return attempts(q.id).length;}).length;
-      h += '<button class="subj wide" data-a="subject" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'"><span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span><b>'+esc(s.title)+'</b><span class="st">'+th((s.quizzes||[]).length)+' ชุด · ชุดละ ๑๐๐ ข้อ · ทำแล้ว '+th(dn)+' ชุด'+(bs?' · สูงสุด '+th(pct(bs))+'%':'')+'</span></button>'; return; }
+      h += '<button class="subj wide" data-a="subject" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'"><span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span><b>'+esc(s.title)+'</b><span class="st">'+th((s.quizzes||[]).length)+' ชุด · ชุดละ ๑๗๕ ข้อ · ทำแล้ว '+th(dn)+' ชุด'+(bs?' · สูงสุด '+th(pct(bs))+'%':'')+'</span></button>'; return; }
     h += '<button class="subj" data-a="subject" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'">'
       + '<span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span>'
       + '<b>'+esc(s.title)+'</b>'
@@ -468,6 +471,7 @@ VIEWS.home = function(){
 VIEWS.subject = function(p){
   var s = book(p.id); if(!s){ tab("home"); return; }
   if (s.mock) return mockPage(s);
+  if (s.prexam){ return VIEWS.sums(p); }
   var n = readCount(s), tot = s.chapters.length, qn = (s.quizzes||[]).length, done = (s.quizzes||[]).filter(function(q){return attempts(q.id).length;}).length;
   var h = topbar(s.title);
   h += '<main><div class="wrap">';

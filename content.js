@@ -9,6 +9,22 @@ window.APP_CONTENT = {
  "appName": "สอบสัสดี 70",
  "subjects": [
   {
+   "id": "prexam",
+   "title": "อ่านก่อนสอบ",
+   "color": "#e8590c",
+   "icon": "book",
+   "prexam": true,
+   "sub": "สรุปทุกวิชา ๑๓ หน้า อ่านทวน ๓๐ นาที",
+   "summaries": [
+    {
+     "title": "สรุปก่อนเข้าห้องสอบ ทุกวิชา – สัสดี · อังกฤษ · ไทย · ศาสนา + เช็กลิสต์วันสอบ",
+     "pdf": "shotnote-exam-day-review.pdf",
+     "group": "อ่านก่อนสอบ"
+    }
+   ],
+   "quizzes": []
+  },
+  {
    "id": "sassadee",
    "title": "สัสดี",
    "color": "#22a55b",
