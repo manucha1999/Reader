@@ -453,7 +453,7 @@ VIEWS.home = function(){
     if (s.prexam){ var rn=readCount(s), tt=s.chapters.length;
       h += '<button class="subj wide" data-a="sums" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'"><span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span><b>'+esc(s.title)+'</b><span class="st">'+esc(s.sub||'')+' · อ่านแล้ว '+th(rn+'/'+tt)+'</span></button>'; return; }
     if (s.mock){ var dn=(s.quizzes||[]).filter(function(q){return attempts(q.id).length;}).length;
-      h += '<button class="subj wide" data-a="subject" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'"><span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span><b>'+esc(s.title)+'</b><span class="st">'+th((s.quizzes||[]).length)+' ชุด · ชุดละ ๑๗๕ ข้อ · ทำแล้ว '+th(dn)+' ชุด'+(bs?' · สูงสุด '+th(pct(bs))+'%':'')+'</span></button>'; return; }
+      h += '<button class="subj wide" data-a="subject" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'"><span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span><b>'+esc(s.title)+'</b><span class="st">'+th((s.quizzes||[]).length)+' ชุด · ชุดละ ๒๐๐ ข้อ · ทำแล้ว '+th(dn)+' ชุด'+(bs?' · สูงสุด '+th(pct(bs))+'%':'')+'</span></button>'; return; }
     h += '<button class="subj" data-a="subject" data-b="'+s.id+'" style="--c:'+esc(s.color||"#555")+'">'
       + '<span class="no">'+th(k+1)+'</span><span class="ic">'+(SUBJ_ICON[s.icon]||SUBJ_ICON.abc)+'</span>'
       + '<b>'+esc(s.title)+'</b>'
@@ -852,7 +852,7 @@ VIEWS.review = function(p){
 
 /* ---------- ลองสอบจริง (exam mode) ---------- */
 var ex = null, exTimer = null;
-var SUBJ_ORDER = ["สัสดี","ภาษาอังกฤษ","ภาษาไทย","ศาสนาศีลธรรม"];
+var SUBJ_ORDER = ["สัสดี","ภาษาอังกฤษ","ภาษาไทย","ศาสนาศีลธรรม","ความรู้รอบตัว"];
 function fmtLeft(s){ s=Math.max(0,s|0); var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+":":"")+(h&&m<10?"0":"")+m+":"+(x<10?"0":"")+x; }
 function exSave(){ if (!ex) return; if (!S.exam) S.exam={}; S.exam[ex.def.id] = {ans:ex.ans.slice(), i:ex.i, left:ex.left}; save(); }
 function startExam(b, q, fresh){
