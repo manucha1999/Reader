@@ -664,6 +664,20 @@ window.APP_CONTENT = {
    ]
   },
   {
+   "id": "general",
+   "title": "ความรู้รอบตัว",
+   "color": "#0b7285",
+   "icon": "globe",
+   "summaries": [
+    {
+     "title": "ความรู้รอบตัว – สถานการณ์ปัจจุบัน · อาเซียน · ประวัติศาสตร์ไทย · เศรษฐกิจพอเพียง · คอมพิวเตอร์ · กองทัพบก (ข้อมูลถึง 30 พ.ย. 2569)",
+     "pdf": "shotnote-general-knowledge.pdf",
+     "group": "สรุป"
+    }
+   ],
+   "quizzes": []
+  },
+  {
    "id": "mock",
    "title": "ลองสอบจริง",
    "color": "#d6336c",
