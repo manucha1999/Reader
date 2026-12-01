@@ -680,7 +680,26 @@ window.APP_CONTENT = {
      "group": "สรุป"
     }
    ],
-   "quizzes": []
+   "quizzes": [
+    {
+     "id": "gk-forecast-1",
+     "title": "ชุดที่ ๑",
+     "name": "เก็งข้อสอบความรู้รอบตัว · ชุดที่ ๑",
+     "group": "เก็งข้อสอบความรู้รอบตัว (ข่าว ต.ค.–พ.ย. 2569)",
+     "count": 55,
+     "file": "quiz-gk-forecast-1.js",
+     "labels": "kk"
+    },
+    {
+     "id": "gk-forecast-2",
+     "title": "ชุดที่ ๒",
+     "name": "เก็งข้อสอบความรู้รอบตัว · ชุดที่ ๒",
+     "group": "เก็งข้อสอบความรู้รอบตัว (ข่าว ต.ค.–พ.ย. 2569)",
+     "count": 55,
+     "file": "quiz-gk-forecast-2.js",
+     "labels": "kk"
+    }
+   ]
   },
   {
    "id": "mock",
