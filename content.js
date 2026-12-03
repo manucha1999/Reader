@@ -55,6 +55,11 @@ window.APP_CONTENT = {
      "title": "เก็งข้อสอบ ความรู้รอบตัว 200 ข้อ (ยศ.ทบ. 2570)",
      "pdf": "shotnote-forecast-general.pdf",
      "group": "อ่านก่อนสอบ"
+    },
+    {
+     "title": "เก็งข้อสอบวิชาเตรียมพล ถาม–ตอบ 129 ข้อ (ข้อบังคับเตรียมพล 2515 · ระเบียบ ทบ.2531 · กฎกระทรวง 39/52/72)",
+     "pdf": "shotnote-forecast-prep.pdf",
+     "group": "อ่านก่อนสอบ"
     }
    ],
    "quizzes": []
@@ -306,6 +311,15 @@ window.APP_CONTENT = {
      "group": "ข้อสอบในกลุ่มติว",
      "count": 100,
      "file": "quiz-sas-tutor.js",
+     "labels": "kk"
+    },
+    {
+     "id": "sas-prep",
+     "title": "เตรียมพล",
+     "name": "เก็งข้อสอบวิชาเตรียมพล",
+     "group": "เก็งข้อสอบ",
+     "count": 129,
+     "file": "quiz-sas-prep.js",
      "labels": "kk"
     }
    ]
